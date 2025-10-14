@@ -12,7 +12,7 @@ public class Book {
     private Long id;
     private String title;
     private String author;
-    private Integer yea;
+    private Integer published_date;
     private Integer pages;
     private String summary;
     private Instant lastModified;
@@ -20,11 +20,11 @@ public class Book {
 
     public Book() {}
 
-    public Book(Long id, String title, String author, int year, int pages, String summary, Instant lastModified, long version) {
+    public Book(Long id, String title, String author, int published_date, int pages, String summary, Instant lastModified, long version) {
         this.id = id;
         this.title = title;
         this.author = author;
-        this.yea = year;
+        this.published_date = published_date;
         this.pages = pages;
         this.summary = summary;
         this.lastModified = lastModified;

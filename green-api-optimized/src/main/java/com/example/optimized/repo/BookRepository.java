@@ -36,8 +36,8 @@ public class BookRepository {
 
     public List<Book> findChangesSince(Instant since) {
         return data.values().stream()
-            .filter(b -> b.lastModified().isAfter(since))
-            .sorted(Comparator.comparing(Book::lastModified))
+            .filter(b -> b.getLastModified().isAfter(since))
+            .sorted(Comparator.comparing(Book::getLastModified))
             .toList();
     }
 
@@ -46,7 +46,7 @@ public class BookRepository {
         var ver = version.incrementAndGet();
         var old = data.get(id);
         if (old == null) return null;
-        var updated = new Book(old.id(), old.title(), old.author(), old.year(), old.pages(), newSummary, now, ver);
+        var updated = new Book(old.getId(), old.getTitle(), old.getAuthor(), old.getPublished_date(), old.getPages(), newSummary, now, ver);
         data.put(id, updated);
         return updated;
     }
