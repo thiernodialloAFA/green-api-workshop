@@ -1,10 +1,13 @@
 package com.example.optimized.api;
 
 import com.example.optimized.domain.Book;
+import com.example.optimized.service.BookService;
 import com.example.optimized.repo.BookReactiveRepository;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.r2dbc.core.DatabaseClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -16,13 +19,28 @@ import java.util.*;
 
 @RestController
 @RequestMapping("/reactive/books")
+@Slf4j
 public class BookReactiveController {
+    private final BookService bookService;
     private final BookReactiveRepository repo;
-    public BookReactiveController(BookReactiveRepository repo) { this.repo = repo; }
 
-    // Endpoint réactif : liste des livres
+    public BookReactiveController(BookService bookService, BookReactiveRepository repo) {
+        this.bookService = bookService;
+        this.repo = repo;
+    }
+
+    // Endpoint réactif : liste des livres (cache)
     @GetMapping
-    public Flux<Book> allBooks() {
+    public Mono<List<Book>> allBooks() {
+        log.info("Fetching all books with cache");
+        return Mono.justOrEmpty(bookService.findAllCachedList());
+    }
+
+    // Endpoint réactif : liste des livres (sans cache)
+    // TODO : ajouter cette fonction dans le repo green-api-baseline
+    @GetMapping("/nocache")
+    public Flux<Book> allBooksWithoutCache() {
+        log.info("Fetching all books without cache");
         return repo.findAll();
     }
 
