@@ -33,11 +33,10 @@ public class BookReactiveController {
     @GetMapping
     public Mono<List<Book>> allBooks() {
         log.info("Fetching all books with cache");
-        return Mono.justOrEmpty(bookService.findAllCachedList());
+        return Mono.justOrEmpty(bookService.findAllCached());
     }
 
     // Endpoint réactif : liste des livres (sans cache)
-    // TODO : ajouter cette fonction dans le repo green-api-baseline
     @GetMapping("/nocache")
     public Flux<Book> allBooksWithoutCache() {
         log.info("Fetching all books without cache");

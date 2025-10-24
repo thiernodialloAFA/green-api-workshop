@@ -50,4 +50,25 @@ public class BookRepository {
         data.put(id, updated);
         return updated;
     }
+
+    public Book updateBook(long id, Book updatedBook) {
+        var old = data.get(id);
+        if (old == null) return null;
+        var now = Instant.now();
+        var ver = version.incrementAndGet();
+        var book = new Book(
+                id,
+                updatedBook.getTitle(),
+                updatedBook.getAuthor(),
+                updatedBook.getPublished_date(),
+                updatedBook.getPages(),
+                updatedBook.getSummary(),
+                now,
+                ver
+        );
+        data.put(id, book);
+        return book;
+    }
+
+
 }
