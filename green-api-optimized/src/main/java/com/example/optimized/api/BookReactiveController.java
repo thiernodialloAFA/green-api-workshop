@@ -3,6 +3,7 @@ package com.example.optimized.api;
 import com.example.optimized.domain.Book;
 import com.example.optimized.service.BookService;
 import com.example.optimized.repo.BookReactiveRepository;
+import com.example.optimized.service.BookServiceReactif;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.*;
@@ -21,27 +22,29 @@ import java.util.*;
 @RequestMapping("/reactive/books")
 @Slf4j
 public class BookReactiveController {
-    private final BookService bookService;
+    private final BookServiceReactif bookService;
     private final BookReactiveRepository repo;
 
-    public BookReactiveController(BookService bookService, BookReactiveRepository repo) {
+    public BookReactiveController(BookServiceReactif bookService, BookReactiveRepository repo) {
         this.bookService = bookService;
         this.repo = repo;
     }
 
-    // Endpoint réactif : liste des livres (cache)
+    // Endpoint réactif : liste des livres (sans cache)
     @GetMapping
+    public Flux<Book> allBooksWithoutCache() {
+        log.info("Fetching all books without cache");
+        return repo.findAll();
+    }
+
+    // Endpoint réactif : liste des livres (cache)
+    @GetMapping("/cacheable")
     public Mono<List<Book>> allBooks() {
         log.info("Fetching all books with cache");
         return Mono.justOrEmpty(bookService.findAllCached());
     }
 
-    // Endpoint réactif : liste des livres (sans cache)
-    @GetMapping("/nocache")
-    public Flux<Book> allBooksWithoutCache() {
-        log.info("Fetching all books without cache");
-        return repo.findAll();
-    }
+
 
     // Pagination simple (réactif)
     @GetMapping(params = {"page","size"})
